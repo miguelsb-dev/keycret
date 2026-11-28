@@ -1,0 +1,70 @@
+{
+  "name": "keycret",
+  "version": "1.0.0",
+  "description": "KEYCRET — gestor de contraseñas local para escritorio",
+  "main": "electron/main.js",
+  "author": "Miguel",
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/miguelsb-dev/keycret.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win portable nsis"
+  },
+  "build": {
+    "appId": "com.keycret.app",
+    "productName": "KEYCRET",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "css/**/*",
+      "js/**/*",
+      "electron/**/*",
+      "!electron/**/*.map",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "KEYCRET",
+      "artifactName": "KEYCRET-${version}-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "KEYCRET-${version}-portable.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^39.2.3",
+    "electron-builder": "^26.0.12",
+    "sharp": "^0.35.5",
+    "to-ico": "^1.1.5"
+  }
+}

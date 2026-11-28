@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>KEYCRET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="titlebar" class="titlebar" hidden>
+    <div class="titlebar-drag">
+      <span class="titlebar-brand">KEYCRET</span>
+    </div>
+    <div class="titlebar-controls">
+      <button type="button" id="btn-win-min" class="titlebar-btn" title="Minimizar" aria-label="Minimizar">─</button>
+      <button type="button" id="btn-win-max" class="titlebar-btn" title="Maximizar" aria-label="Maximizar">□</button>
+      <button type="button" id="btn-win-close" class="titlebar-btn titlebar-btn-close" title="Cerrar" aria-label="Cerrar">×</button>
+    </div>
+  </header>
+
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <section id="view-lock" class="view view-lock" aria-label="Acceso">
+    <div class="lock-panel">
+      <p class="brand">KEYCRET</p>
+      <h1 class="lock-title">Bóveda privada</h1>
+      <p class="lock-sub">Acceso restringido. Introduce la clave maestra.</p>
+      <form id="form-unlock" class="lock-form" autocomplete="off">
+        <label class="field">
+          <span>Clave maestra</span>
+          <input id="input-master" type="password" name="master" required autofocus spellcheck="false" />
+        </label>
+        <p id="lock-error" class="error" hidden>Clave incorrecta.</p>
+        <button type="submit" class="btn btn-gold">Entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-app" class="view view-app" hidden aria-label="Gestor">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-mark">KEYCRET</span>
+        <span class="brand-tag">Gestor local</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btn-export" class="btn btn-ghost" title="Exportar bóveda">Exportar</button>
+        <button type="button" id="btn-import" class="btn btn-ghost" title="Importar bóveda">Importar</button>
+        <button type="button" id="btn-lock" class="btn btn-outline">Bloquear</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="toolbar">
+        <label class="search">
+          <span class="sr-only">Buscar</span>
+          <input id="input-search" type="search" placeholder="Buscar por nombre, usuario o URL…" />
+        </label>
+        <div class="toolbar-right">
+          <button type="button" id="btn-generate" class="btn btn-ghost">Generar</button>
+          <button type="button" id="btn-add" class="btn btn-gold">Nueva entrada</button>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty" hidden>
+        <p class="empty-title">Bóveda vacía</p>
+        <p class="empty-sub">Añade tu primera credencial. Todo queda cifrado en este dispositivo.</p>
+        <button type="button" id="btn-add-empty" class="btn btn-gold">Crear entrada</button>
+      </div>
+
+      <ul id="entry-list" class="entry-list" role="list"></ul>
+    </main>
+  </section>
+
+  <dialog id="dialog-entry" class="modal">
+    <form id="form-entry" method="dialog" class="modal-card">
+      <header class="modal-head">
+        <h2 id="entry-dialog-title">Nueva entrada</h2>
+        <button type="button" class="icon-btn" data-close title="Cerrar">×</button>
+      </header>
+      <div class="modal-body">
+        <label class="field">
+          <span>Nombre</span>
+          <input id="entry-title" name="title" required maxlength="120" placeholder="Banco, correo, servicio…" />
+        </label>
+        <label class="field">
+          <span>Usuario / email</span>
+          <input id="entry-username" name="username" maxlength="200" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Contraseña</span>
+          <div class="input-row">
+            <input id="entry-password" name="password" type="password" required maxlength="500" autocomplete="new-password" />
+            <button type="button" id="btn-toggle-pass" class="btn btn-ghost btn-sm">Ver</button>
+            <button type="button" id="btn-fill-gen" class="btn btn-ghost btn-sm">Generar</button>
+          </div>
+        </label>
+        <label class="field">
+          <span>URL</span>
+          <input id="entry-url" name="url" type="url" maxlength="300" placeholder="https://" />
+        </label>
+        <label class="field">
+          <span>Notas</span>
+          <textarea id="entry-notes" name="notes" rows="3" maxlength="2000"></textarea>
+        </label>
+      </div>
+      <footer class="modal-foot">
+        <button type="button" id="btn-delete-entry" class="btn btn-danger" hidden>Eliminar</button>
+        <div class="modal-foot-right">
+          <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-gold">Guardar</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-generate" class="modal">
+    <form id="form-generate" method="dialog" class="modal-card modal-card-sm">
+      <header class="modal-head">
+        <h2>Generador</h2>
+        <button type="button" class="icon-btn" data-close title="Cerrar">×</button>
+      </header>
+      <div class="modal-body">
+        <p id="gen-output" class="gen-output" aria-live="polite"></p>
+        <label class="field range-field">
+          <span>Longitud: <strong id="gen-len-label">20</strong></span>
+          <input id="gen-length" type="range" min="8" max="64" value="20" />
+        </label>
+        <div class="checks">
+          <label><input type="checkbox" id="gen-upper" checked /> Mayúsculas</label>
+          <label><input type="checkbox" id="gen-lower" checked /> Minúsculas</label>
+          <label><input type="checkbox" id="gen-digits" checked /> Números</label>
+          <label><input type="checkbox" id="gen-symbols" checked /> Símbolos</label>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button type="button" id="btn-regen" class="btn btn-ghost">Otra</button>
+        <div class="modal-foot-right">
+          <button type="button" id="btn-copy-gen" class="btn btn-outline">Copiar</button>
+          <button type="button" id="btn-use-gen" class="btn btn-gold">Usar</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <input id="file-import" type="file" accept="application/json,.json,.keycret" hidden />
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/vault.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/desktop.js"></script>
+</body>
+</html>
